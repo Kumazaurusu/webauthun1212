@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>QR出席テスト</title>
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <style>
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+      text-align: center;
+      margin-top: 40px;
+      background-color: #f5f7fa;
+    }
+    h1 { color: #333; }
+    #reader {
+      width: 320px;
+      margin: 20px auto;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+    }
+    button {
+      background-color: #3B82F6;
+      color: white;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2563EB;
+    }
+    .result {
+      background: #e1f5e1;
+      border: 1px solid #8bc34a;
+      border-radius: 8px;
+      padding: 10px;
+      display: inline-block;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📷 QRコードで出席テスト</h1>
+  <p>下の仮のQRコードをスキャンしてみましょう👇</p>
+
+  <!-- 仮のQRコード画像（内容: "group_id=1&user_id=1"） -->
+  <img src="https://api.qrserver.com/v1/create-qr-code/?data=group_id%3D1%26user_id%3D1&size=150x150" alt="テストQRコード">
+
+  <br><br>
+  <button id="startCameraBtn">カメラを起動</button>
+  <div id="reader"></div>
+
+  <div id="result" class="result" style="display:none;"></div>
+
+  <script>
+    const startButton = document.getElementById('startCameraBtn');
+    const readerDiv = document.getElementById('reader');
+    const resultDiv = document.getElementById('result');
+
+    startButton.addEventListener('click', () => {
+      startButton.style.display = 'none';
+      startQRScanner();
+    });
+
+    function startQRScanner() {
+      const html5QrCode = new Html5Qrcode("reader");
+
+      html5QrCode.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: 250 },
+        (decodedText) => {
+          html5QrCode.stop();
+          showResult(decodedText);
+        },
+        (errorMessage) => {
+          console.log("スキャン中: ", errorMessage);
+        }
+      ).catch(err => {
+        alert("カメラ起動に失敗しました。権限を確認してください。");
+      });
+    }
+
+    function showResult(decodedText) {
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = `
+        ✅ QRコードを読み取りました！<br>
+        <strong>内容:</strong> ${decodedText}<br><br>
+        <em>出席登録が完了しました。</em>
+      `;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+body {
+  background-color: #eef6ff; /* 明るい青系（学校感） */
+  color: #333;
+  font-family: 'Segoe UI', 'Noto Sans JP', sans-serif;
+  }
+  
+  .card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  .login-container {
+    max-width: 400px;
+    margin: 100px auto;
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  
+  h2 {
+    margin-bottom: 2rem;
+    color: #007bff;
+  }
+
+  h3 {
+    color: #2a5ea8; /* 教育サイトらしい落ち着いた青 */
+  }
+  
+  .form-label {
+    font-weight: 500;
+  }
+  
+  button.btn-primary {
+    background-color: #2a5ea8;
+    border: none;
+  }
+  
+  button.btn-primary:hover {
+    background-color: #1f4b85;
+  }

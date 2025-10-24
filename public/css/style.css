@@ -1,0 +1,55 @@
+body {
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    text-align: center;
+    margin-top: 50px;
+    background-color: #f5f7fa;
+  }
+  
+  h1 {
+    color: #333;
+  }
+  
+  /* 共通ボタンスタイル */
+  button {
+    background-color: #3B82F6;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    margin: 15px;
+    min-width: 180px;
+    transition: 0.2s;
+  }
+  
+  button:hover {
+    background-color: #2563EB;
+  }
+  
+  /* 戻るボタンだけ赤系統 */
+  #backBtn {
+    background-color: #f87171;
+  }
+  
+  #backBtn:hover {
+    background-color: #ef4444;
+  }
+  
+  /* QRリーダー枠 */
+  #reader {
+    width: 600px;
+    margin: 20px auto;
+    border: 2px solid #f0e2e2;
+    border-radius: 10px;
+  }
+  
+  /* 結果表示 */
+  .result {
+    background: #e1f5e1;
+    border: 1px solid #8bc34a;
+    border-radius: 8px;
+    padding: 10px;
+    display: inline-block;
+    margin-top: 15px;
+  }  

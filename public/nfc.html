@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>NFCで出席登録</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h1>📳NFCで出席登録</h1>
+  <button id="startNfcBtn">NFCをスキャン</button>
+  <button id="backBtn" onclick="window.location.href='index.html'">戻る</button>
+  <div id="message"></div>
+
+  <script>
+    const startBtn = document.getElementById('startNfcBtn');
+    const msgDiv = document.getElementById('message');
+
+    startBtn.addEventListener('click', async () => {
+      if (!("NDEFReader" in window)) {
+        alert("このブラウザはNFCに対応していません");
+        return;
+      }
+
+      try {
+        const ndef = new NDEFReader();
+        await ndef.scan();
+        msgDiv.innerText = "NFCスキャン中…端末をかざしてください";
+
+        ndef.onreading = event => {
+          const decoder = new TextDecoder();
+          for (const record of event.message.records) {
+            const data = decoder.decode(record.data);
+            msgDiv.innerHTML = `✅ NFC読み取り成功！<br>データ: ${data}<br>出席登録完了`;
+            console.log("NFCデータ:", data);
+            // 実運用ではここで fetch() してDB登録
+          }
+        };
+      } catch(err) {
+        alert("NFCスキャンエラー: " + err);
+      }
+    });
+  </script>
+</body>
+</html>

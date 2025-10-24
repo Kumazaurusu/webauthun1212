@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>出席方法選択</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h1>出席管理システム</h1>
+      <!-- ログインユーザー名とログアウト -->
+      <div>
+        <span id="username-display"></span>
+        <button id="logoutBtn">ログアウト</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h2>出席方法を選択</h2>
+    <div class="btn-container">
+      <button id="nfcBtn">NFCで出席</button>
+      <button id="qrBtn">QRコードで出席</button>
+    </div>
+  </main>
+
+  <script>
+    // ---------------------------------
+    // ユーザー情報取得（サーバー側セッション）
+    // ---------------------------------
+    fetch('/api/session')
+      .then(res => res.json())
+      .then(data => {
+        if(data.user_name){
+          document.getElementById('username-display').textContent = `ログイン中: ${data.user_name}`;
+        } else {
+          // セッション切れの場合
+          location.href = '/login.html';
+        }
+      });
+
+    // ---------------------------------
+    // ボタン制御
+    // ---------------------------------
+    document.getElementById('nfcBtn').onclick = () => location.href = 'nfc.html';
+    document.getElementById('qrBtn').onclick = () => location.href = 'qr.html';
+    document.getElementById('logoutBtn').onclick = () => location.href = '/logout';
+  </script>
+</body>
+</html>
+

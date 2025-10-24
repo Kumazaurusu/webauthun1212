@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>QR出席登録</title>
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h1>📷QRコードで出席登録</h1>
+  <button id="startCameraBtn">カメラを起動</button>
+  <button id="backBtn" onclick="window.location.href='index.html'">戻る</button>
+
+  <div id="reader"></div>
+  <div id="result" class="result" style="display:none;"></div>
+
+  <script>
+    const startButton = document.getElementById('startCameraBtn');
+    const resultDiv = document.getElementById('result');
+
+    startButton.addEventListener('click', () => {
+      startButton.style.display = 'none';
+      startQRScanner();
+    });
+
+    function startQRScanner() {
+      const html5QrCode = new Html5Qrcode("reader");
+
+      html5QrCode.start(
+        { facingMode: "environment" },
+        {
+          fps: 60,
+          qrbox: 300,
+          experimentalFeatures: { useBarCodeDetectorIfSupported: true },
+          rememberLastUsedCamera: true
+        },
+        onScanSuccess,
+        onScanFailure
+      ).catch(err => {
+        alert("カメラ起動に失敗しました。権限を確認してください。");
+        console.error(err);
+      });
+
+      function onScanSuccess(decodedText) {
+        html5QrCode.stop();
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `✅QRコード読み取り成功！<br><strong>内容:</strong> ${decodedText}<br><em>出席登録完了</em>`;
+      }
+
+      function onScanFailure(errorMessage) {
+        console.warn("スキャン中: ", errorMessage);
+      }
+    }
+  </script>
+</body>
+</html>
+
