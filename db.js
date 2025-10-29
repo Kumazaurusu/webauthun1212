@@ -1,17 +1,20 @@
 // db.js
-import mysql from 'mysql2';
+// db.js
+import mysql from 'mysql2/promise';
 
-export const db = mysql.createConnection({
+export const db = await mysql.createConnection({
   host: 'localhost',
-  user: 'root',
-  password: '', // XAMPPは通常空
-  database: 'attendance_db' // あなたが作ったDB名
+  user: 'root',          // DBユーザー名
+  password: '', // DBパスワード
+  database: 'attendance_db'
 });
 
-db.connect(err => {
-  if (err) {
-    console.error('❌ MySQL接続エラー:', err);
-  } else {
-    console.log('✅ MySQL接続成功');
-  }
-});
+console.log('✅ DB接続完了');
+
+// db.connect(err => {
+//   if (err) {
+//     console.error('❌ MySQL接続エラー:', err);
+//   } else {
+    
+//   }
+// });
