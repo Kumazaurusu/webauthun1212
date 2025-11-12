@@ -1,0 +1,88 @@
+/* ==============================
+   ページ全体
+============================== */
+body {
+    background: linear-gradient(180deg, #e9eef3 0%, #f7f9fb 100%);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  
+  /* ==============================
+     ナビバー
+  ============================== */
+  .navbar {
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  }
+  
+  .navbar-brand {
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: #fff !important;
+  }
+  
+  .navbar img {
+    width: 40px;
+    height: 40px;
+    margin-right: 8px;
+  }
+  
+  /* ==============================
+     カード部分
+  ============================== */
+  .card {
+    width: 380px;
+    margin-top: 100px; /* ナビバーの高さ分 */
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    padding: 30px;
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .card h3 {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+  }
+  
+  #msg {
+    min-height: 1.5rem;
+    font-size: 0.95rem;
+    color: #444;
+    margin-bottom: 1.2rem;
+  }
+  
+  /* ==============================
+     ボタン
+  ============================== */
+  .btn {
+    width: 100%;
+    font-weight: 600;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.2s;
+  }
+  
+  .btn-primary {
+    background-color: #007bff;
+    border: none;
+  }
+  
+  .btn-primary:hover {
+    background-color: #0069d9;
+    transform: scale(1.02);
+  }
+  
+  /* ==============================
+     フェードインアニメーション
+  ============================== */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }  

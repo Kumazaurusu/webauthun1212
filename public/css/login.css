@@ -1,43 +1,123 @@
+/* ==============================
+   共通設定
+============================== */
 body {
-  background-color: #eef6ff; /* 明るい青系（学校感） */
+  background-color: #e8f0ec;
   color: #333;
   font-family: 'Segoe UI', 'Noto Sans JP', sans-serif;
+  margin: 0px;
+  min-height: 100vh;
+}
+
+/* ==============================
+   カード・コンテナ共通
+============================== */
+.card {
+  background-color: #e4ecff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem;
+  margin: 100px auto; /* ← 中央寄せ */
+}
+
+h2, h3 {
+  color: #2a5ea8; /* 教育サイトらしい落ち着いた青 */
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  font-weight: 500;
+  text-align: left;
+  display: block;
+}
+
+/* ==============================
+   ボタンデザイン
+============================== */
+button.btn-primary,
+.btn-primary {
+  background-color: #5b7da1;
+  border: none;
+  width: 100%;
+  font-weight: 600;
+  padding: 0.75rem 0;
+  border-radius: 8px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+button.btn-primary:hover,
+.btn-primary:hover {
+  background-color: #1f4b85;
+}
+
+/* ==============================
+   メッセージテキスト
+============================== */
+#msg, #error-msg {
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+/* ==============================
+   リンク
+============================== */
+a {
+  color: #2a5ea8;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ==============================
+   レスポンシブ（スマホ用）
+============================== */
+@media (max-width: 576px) {
+  body {
+    align-items: flex-start;
+    margin-top: 100px;
+    padding: 20px;
   }
-  
   .card {
-    background-color: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    margin-top: 2rem;
   }
-
-  .login-container {
-    max-width: 400px;
-    margin: 100px auto;
-    background: #ffffff;
-    padding: 2.5rem;
-    border-radius: 1rem;
-    box-shadow: 0 0 20px rgba(0,0,0,0.1);
-    text-align: center;
+  h2, h3 {
+    font-size: 1.4rem;
   }
-  
-  h2 {
-    margin-bottom: 2rem;
-    color: #007bff;
-  }
-
-  h3 {
-    color: #2a5ea8; /* 教育サイトらしい落ち着いた青 */
-  }
-  
-  .form-label {
-    font-weight: 500;
-  }
-  
   button.btn-primary {
-    background-color: #2a5ea8;
-    border: none;
+    font-size: 1rem;
   }
-  
-  button.btn-primary:hover {
-    background-color: #1f4b85;
-  }
+}
+
+/* ==============================
+  ナビバー 
+==============================*/
+.navbar-brand {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #ffffff !important;
+}
+
+.navbar img {
+  /*border-radius: 50%;*/
+  background-color: none;
+  padding: 1px;
+}
+
+/* Bootstrap の .bg-primary を上書き */
+.bg-primary {
+  background: linear-gradient(to right,
+    #f3f6f4 0%,       /* body背景と同じ */
+    rgba(122,148,173,1) 50%, 
+    #f3f6f4 100%
+  );
+  box-shadow: 0 3px 8px rgba(0,0,0,0.3); /* ← 下方向に影 */
+}
