@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>NFC出席管理システム</title>
+</head>
+<body>
+    <h1>NFC操作ページ (紐付け・出席確認)</h1>
+    <div id="status">Socket.IOに接続中...</div> 
+    
+    <h2>1. ユーザー認証ステータス</h2>
+    <div id="auth-status">認証情報を取得中...</div>
+    <div style="margin-top: 10px;">
+        <button id="associate-ic-btn" style="padding: 10px; background-color: #4CAF50; color: white; border: none; cursor: pointer;">
+            ICカードを登録
+        </button>
+        <button id="associate-hce-btn" style="padding: 10px; background-color: #2196F3; color: white; border: none; cursor: pointer; margin-left: 10px;">
+            スマホ(HCE)を登録
+        </button>
+    </div>
+    <div id="nfc-prompt" style="padding: 10px; border: 1px dashed #ccc; margin-top: 10px; min-height: 20px;"></div>
+
+    <hr>
+
+    <h2>2. カード読み取り結果</h2>
+    <div id="result-display" style="border: 1px solid #ccc; padding: 10px; min-height: 50px;">
+        カードをかざしてください...
+    </div>
+
+    <hr>
+
+    <h2>3. 出席記録履歴</h2>
+    <div id="attendance-log" style="max-height: 300px; overflow-y: auto; border: 1px solid #eee; padding: 10px;">
+    </div>
+
+    <hr>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="./js/client.js"></script>
+    <a href="/index.html">index.htmlに戻る</a>
+</body>
+</html>

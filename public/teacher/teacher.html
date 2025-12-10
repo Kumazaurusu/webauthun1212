@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>📚 教師メニュー - 出席管理システム</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Teacher専用CSS -->
+  <link rel="stylesheet" href="/css/teacher.css">
+</head>
+
+<body>
+
+  <nav class="navbar navbar-dark bg-primary fixed-top">
+    <div class="container-fluid justify-content-between">
+      
+      <span class="navbar-brand fw-bold">📘 教師メニュー</span>
+  
+      <div class="d-flex">
+        <button class="btn btn-danger btn-sm ms-2"
+                onclick="location.href='/logout'"
+                aria-label="ログアウト">
+          ログアウト
+        </button>
+      </div>
+  
+    </div>
+  </nav>
+
+<div class="container" style="margin-top: 80px;">
+  <div class="menu mt-4 d-grid gap-3">
+    <button onclick="location.href='/teacher/classes'" class="btn btn-primary w-100">
+      📘 授業一覧管理
+    </button>
+
+    <button onclick="location.href='/teacher/groups'" class="btn btn-success w-100">
+      🕒 時間割・教室管理
+    </button>
+
+    <button onclick="location.href='/teacher/qr'" class="btn btn-warning w-100">
+      📸 QR コード発行
+    </button>
+
+    <button onclick="location.href='/teacher/attendance'" class="btn btn-danger w-100">
+      出席状況管理
+    </button>
+  </div>
+</div>
+
+</body>
+</html>

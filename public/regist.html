@@ -18,7 +18,7 @@
         </div>
         <!-- 右寄せ：ボタン -->
         <div class="ms-auto d-flex align-items-center">
-          <button id="user-list-btn" class="btn btn-light me-2">ユーザー一覧</button>
+          <button id="btn-userlist-nav" class="btn btn-light me-2">ユーザー一覧</button>
           <button id="logout-btn" class="btn btn-danger">ログアウト</button>
         </div>
       </div>
@@ -51,33 +51,138 @@
       </form>
     </div>
   
+    <!-- ▼ ▼ ▼ ユーザー一覧カード（横に操作ボタン付き） ▼ ▼ ▼ -->
+    <div id="user-list-card" class="card mt-4 w-100" style="display:none; max-width:1200px; margin:0 auto;">
+
+      <!-- タイトルと右側の操作ボタン（ここはテーブルの外） -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">ユーザー一覧</h3>
+        <div>
+          <button id="edit-selected-btn" class="btn btn-warning me-2">編集</button>
+          <button id="bulk-edit-btn" class="btn btn-info me-2">一括編集</button>
+          <button id="delete-selected-btn" class="btn btn-danger">削除</button>
+        </div>
+      </div>      
+
+      <!-- テーブル本体（ここからテーブル） -->
+      <div class="table-wrapper" style="overflow-x: auto;">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>選択</th>
+              <th>ID</th>
+              <th>ユーザー名</th>
+              <th>ロール</th>
+              <th>Bio</th>
+              <th>WebAuthn</th>
+            </tr>
+          </thead>
+          <tbody id="user-table"></tbody>
+        </table>
+      </div>
+
+      <!-- 戻るボタン -->
+      <button id="back-btn" class="btn btn-secondary mt-3">← 戻る</button>
+
+      <!-- 編集フォーム -->
+      <div id="edit-form" class="mt-4" style="display:none;">
+        <h4>ユーザー編集</h4>
+        <input type="hidden" id="edit_user_id">
+
+        <div class="mb-3">
+          <label class="form-label">ユーザー名</label>
+          <input type="text" id="edit_user_name" class="form-control">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">ロール</label>
+          <select id="edit_role" class="form-select">
+            <option value="student">学生</option>
+            <option value="teacher">教員</option>
+            <option value="admin">管理者</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Bio有効</label>
+          <select id="edit_bio" class="form-select">
+            <option value="0">無効</option>
+            <option value="1">有効</option>
+          </select>
+        </div>
+
+        <button id="update-btn" class="btn btn-success">更新する</button>
+        <button id="edit-cancel-btn" class="btn btn-secondary ms-2">キャンセル</button>
+      </div>
+      <!-- ▼ 一括編集フォーム ▼ -->
+      <div id="bulk-edit-form" class="mt-4" style="display:none;">
+        <h4>一括編集</h4>
+
+        <p class="text-muted">選択した複数ユーザーに同じ内容を反映します。</p>
+
+        <div class="mb-3">
+          <label class="form-label">ロール（未選択の場合は変更しない）</label>
+          <select id="bulk_role" class="form-select">
+            <option value="">変更しない</option>
+            <option value="student">学生</option>
+            <option value="teacher">教員</option>
+            <option value="admin">管理者</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Bio有効（未選択の場合は変更しない）</label>
+          <select id="bulk_bio" class="form-select">
+            <option value="">変更しない</option>
+            <option value="1">有効</option>
+            <option value="0">無効</option>
+          </select>
+        </div>
+
+        <button id="bulk-update-btn" class="btn btn-success">一括更新</button>
+        <button id="bulk-cancel-btn" class="btn btn-secondary ms-2">キャンセル</button>
+      </div>
+      <!-- ▲ 一括編集フォーム ▲ -->
+    </div>
+    <!-- ▲ ▲ ▲ ユーザー一覧カードここまで ▲ ▲ ▲ -->
+    
     <script>
       const form = document.getElementById("regist-form");
       const msg = document.getElementById("msg");
-      //新規ユーザー登録
+    
+      // カードの参照
+      const registCard = document.querySelector(".card"); // 最初の登録カード
+      const userListCard = document.getElementById("user-list-card");
+    
+      // 取得データ保持用
+      let currentUserList = [];
+    
+      /* -----------------------------------------------------------
+        新規ユーザー登録
+      ----------------------------------------------------------- */
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         msg.textContent = "";
-  
+    
         const user_name = document.getElementById("user_name").value.trim();
         const password = document.getElementById("password").value.trim();
         const role = document.getElementById("role").value;
-  
+    
         try {
-          const res = await fetch("/regist", {
+          const res = await fetch("/admin/regist", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ user_name, password, role })
           });
-  
+    
           const data = await res.json();
-  
+    
           if (data.success) {
             msg.textContent = "登録が完了しました！";
             msg.style.color = "green";
             form.reset();
           } else {
-            msg.textContent = "×" + data.error;
+            msg.textContent = "× " + data.error;
             msg.style.color = "red";
           }
         } catch (err) {
@@ -86,17 +191,249 @@
           msg.style.color = "red";
         }
       });
+    
+    
+      /* -----------------------------------------------------------
+        ユーザー一覧へ切り替え
+      ----------------------------------------------------------- */
+      document.getElementById("btn-userlist-nav").onclick = async () => {
+        registCard.style.display = "none";
+        userListCard.style.display = "block";
+        loadUserList();
+      };
+    
+    
+      /* -----------------------------------------------------------
+        ユーザー一覧取得関数
+      ----------------------------------------------------------- */
+      async function loadUserList() {
+        const tbody = document.getElementById("user-table");
+        tbody.innerHTML = "<tr><td colspan='6'>読み込み中…</td></tr>";
+    
+        try {
+          const res = await fetch("/admin/users");
+          const data = await res.json();
+    
+          console.log("ユーザー一覧レスポンス:", data); // デバッグ用
+    
+          //編集で使う一覧データを保持
+          currentUserList = data.users;
+    
+          tbody.innerHTML = "";
+          data.users.forEach(user => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td><input type="checkbox" class="user-check" data-id="${user.user_id}"></td>
+              <td>${user.user_id}</td>
+              <td>${user.user_name}</td>
+              <td>${user.role}</td>
+              <td>${user.bio_enabled ? "有効" : "無効"}</td>
+              <td>${user.webauthn_credential_id ? "登録済" : "未登録"}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+    
+        } catch (err) {
+          console.error("読み込みエラー:", err);
+          tbody.innerHTML = "<tr><td colspan='6'>読み込み失敗</td></tr>";
+        }
+      }
+    
+    
+      /* -----------------------------------------------------------
+        編集（1件選択）
+      ----------------------------------------------------------- */
+      document.getElementById("edit-selected-btn").onclick = () => {
+        const checkedList = [...document.querySelectorAll(".user-check:checked")];
 
-    //ログアウト処理
-    document.getElementById("logout-btn").onclick = async () => {
-      await fetch("/logout");
-      window.location.href = "/login.html";
-    };
+        if (checkedList.length === 0) {
+          alert("編集するユーザーを選択してください。");
+          return;
+        }
 
-    //ユーザー一覧（未実装）
-    document.getElementById("user-list-btn").onclick = () => {
-      alert("この機能はまだ準備中です。");
-    };
-    </script>    
+        if (checkedList.length > 1) {
+          alert("編集は1ユーザーのみ選択できます。");
+          return;
+        }
+
+        // 1件だけ選ばれている
+        const userId = checkedList[0].dataset.id;
+        const user = currentUserList.find(u => u.user_id == userId);
+
+        if (!user) {
+          alert("ユーザー情報が見つかりません。");
+          return;
+        }
+
+        // 編集フォームにセット
+        document.getElementById("edit_user_id").value = user.user_id;
+        document.getElementById("edit_user_name").value = user.user_name;
+        document.getElementById("edit_role").value = user.role;
+        document.getElementById("edit_bio").value = user.bio_enabled;
+
+        document.getElementById("bulk-edit-form").style.display = "none";
+        document.getElementById("edit-form").style.display = "block";
+
+        window.scrollTo(0, document.body.scrollHeight);
+      };
+    
+    
+      /* -----------------------------------------------------------
+        更新API
+      ----------------------------------------------------------- */
+      document.getElementById("update-btn").onclick = async () => {
+        const user_id = document.getElementById("edit_user_id").value;
+        const user_name = document.getElementById("edit_user_name").value.trim();
+        const role = document.getElementById("edit_role").value;
+        const bio_enabled = document.getElementById("edit_bio").value;
+    
+        const res = await fetch("/admin/update", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id, user_name, role, bio_enabled })
+        });
+    
+        const data = await res.json();
+    
+        if (data.success) {
+          alert("更新しました！");
+          document.getElementById("edit-form").style.display = "none";
+    
+          // ★ 正しい一覧ボタンをクリックして再読み込み ★
+          document.getElementById("btn-userlist-nav").click();
+    
+        } else {
+          alert("更新に失敗：" + data.error);
+        }
+      };
+      
+      /* -----------------------------------------------------------
+        一括編集（複数選択）
+      ----------------------------------------------------------- */
+      document.getElementById("bulk-edit-btn").onclick = () => {
+        const checkedList = [...document.querySelectorAll(".user-check:checked")];
+
+        if (checkedList.length === 0) {
+          alert("一括編集するユーザーを選択してください。");
+          return;
+        }
+
+        // 1以上ならOK
+        document.getElementById("edit-form").style.display = "none";
+        document.getElementById("bulk-edit-form").style.display = "block";
+
+        window.scrollTo(0, document.body.scrollHeight);
+      };
+
+      /* -----------------------------------------------------------
+        一括更新API
+      ----------------------------------------------------------- */
+      document.getElementById("bulk-update-btn").onclick = async () => {
+        const selectedIds = [...document.querySelectorAll(".user-check:checked")]
+                              .map(c => c.dataset.id);
+
+        const newRole = document.getElementById("bulk_role").value;
+        const newBio = document.getElementById("bulk_bio").value;
+
+        if (newRole === "" && newBio === "") {
+          alert("変更内容がありません。（ロールかBioのどちらかを選んでください）");
+          return;
+        }
+
+        const res = await fetch("/admin/bulk-update", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_ids: selectedIds,
+            role: newRole,
+            bio_enabled: newBio
+          })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          alert("一括更新しました！");
+          document.getElementById("bulk-edit-form").style.display = "none";
+
+          // 一覧更新
+          document.getElementById("btn-userlist-nav").click();
+        } else {
+          alert("更新に失敗：" + data.error);
+        }
+      };
+
+      /* -----------------------------------------------------------
+        一括編集キャンセル
+      ----------------------------------------------------------- */
+      document.getElementById("bulk-cancel-btn").onclick = () => {
+        document.getElementById("bulk-edit-form").style.display = "none";
+      };
+
+      document.getElementById("edit-cancel-btn").onclick = () => {
+        hideAllEditForms();
+      };
+      
+      //共通キャンセル関数
+      function hideAllEditForms() {
+        document.getElementById("edit-form").style.display = "none";
+        document.getElementById("bulk-edit-form").style.display = "none";
+      }
+
+      //削除ボタン（選択された全てのユーザーを削除）
+      document.getElementById("delete-selected-btn").onclick = async () => {
+        const checked = Array.from(document.querySelectorAll(".user-check:checked"));
+
+        if (checked.length === 0) {
+          alert("削除するユーザーを選んでください。");
+          return;
+        }
+
+        // ID の配列を作成
+        const ids = checked.map(cb => cb.dataset.id);
+
+        // 確認ダイアログ
+        if (!confirm(`${ids.length} 件のユーザーを削除します。本当に削除してよいですか？`)) {
+          return;
+        }
+
+        // 削除 API リクエスト
+        try {
+          const res = await fetch("/admin/delete", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ids })
+          });
+
+          const data = await res.json();
+
+          if (data.success) {
+            alert("削除しました！");
+            loadUserList(); // ← 一覧を再読み込み
+          } else {
+            alert("削除に失敗しました：" + data.error);
+          }
+        } catch (err) {
+          console.error("削除エラー:", err);
+          alert("通信エラーが発生しました。");
+        }
+      };
+
+      /* -----------------------------------------------------------
+        戻る
+      ----------------------------------------------------------- */
+      document.getElementById("back-btn").onclick = () => {
+        userListCard.style.display = "none";
+        registCard.style.display = "block";
+      };
+    
+      /* -----------------------------------------------------------
+        ログアウト
+      ----------------------------------------------------------- */
+      document.getElementById("logout-btn").onclick = async () => {
+        await fetch("/logout");
+        window.location.href = "/login.html";
+      };
+    </script>        
 </body>
 </html>

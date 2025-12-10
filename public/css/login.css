@@ -3,6 +3,7 @@
 ============================== */
 body {
   background-color: #e8f0ec;
+  padding-top: 90px; /* ← 自然な余白 */
   color: #333;
   font-family: 'Segoe UI', 'Noto Sans JP', sans-serif;
   margin: 0px;
@@ -120,4 +121,29 @@ a:hover {
     #f3f6f4 100%
   );
   box-shadow: 0 3px 8px rgba(0,0,0,0.3); /* ← 下方向に影 */
+}
+
+/* ユーザー一覧カードを横長にする */
+#user-list-card {
+  width: 100%;
+  max-width: 800px;   /* 好きに調整OK */
+  margin: 2rem auto;   /* 中央寄せ */
+  margin-top: 100px;
+  margin-bottom: 2rem; /* 下だけ自由に */
+}
+
+/* テーブルが横に広いときスクロール可能にする */
+#user-list-card table {
+  width: 100%;
+  min-width: 600px;    /* 列数に応じて調整 */
+}
+
+#user-list-card .table-wrapper {
+  overflow-x: auto;
+}
+
+table th:first-child,
+table td:first-child {
+  width: 50px;
+  text-align: center;
 }

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
   <title>QR出席登録</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
   <h1>📷QRコードで出席登録</h1>
   <button id="startCameraBtn">カメラを起動</button>
@@ -43,8 +45,36 @@
 
       function onScanSuccess(decodedText) {
         html5QrCode.stop();
+
         resultDiv.style.display = 'block';
-        resultDiv.innerHTML = `✅QRコード読み取り成功！<br><strong>内容:</strong> ${decodedText}<br><em>出席登録完了</em>`;
+        resultDiv.innerHTML = `
+          ✅QRコード読み取り成功！<br>
+          <strong>内容:</strong> ${decodedText}<br>
+          <em>出席登録処理に移動します…</em>
+        `;
+
+        // QRコードの内容検証
+        try {
+          const url = new URL(decodedText, window.location.origin);
+
+          // /redirect?room=xxx の形式だけ許可
+          if (url.pathname !== "/redirect" || !url.searchParams.get("room")) {
+            resultDiv.innerHTML = `
+              ❌このQRは出席登録用ではありません<br>
+              <small>無効なリンク：${decodedText}</small>
+            `;
+            return;
+          }
+
+          // 問題なしなら遷移！
+          setTimeout(() => {
+            window.location.href = url.toString();
+          }, 1000);
+
+        } catch (err) {
+          console.error(err);
+          resultDiv.innerHTML = "⚠️無効なQRコードです";
+        }
       }
 
       function onScanFailure(errorMessage) {
@@ -53,5 +83,5 @@
     }
   </script>
 </body>
-</html>
 
+</html>

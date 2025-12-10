@@ -39,51 +39,48 @@
     const userInput = document.getElementById('user_name');
     const passInput = document.getElementById('password');
     const errorMsg = document.getElementById('error-msg');
-
+  
     loginBtn.onclick = async () => {
       errorMsg.textContent = "";
-
+  
       const user_name = userInput.value.trim();
       const password = passInput.value.trim();
-
+  
       if (!user_name || !password) {
         errorMsg.textContent = "ユーザー名とパスワードを入力してください。";
         return;
       }
-
+  
       const res = await fetch('/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include', // ★ 追加
         body: JSON.stringify({ user_name, password })
       });
-
-      const text = await res.text();
+  
+      let text = await res.text();
       console.log("サーバーからの生レスポンス:", text);
-
+  
+      let data;
       try {
-        const data = JSON.parse(text);
-        console.log("JSONとして解析:", data);
-
-        if (data.error) {
-          errorMsg.textContent = data.error;
-          return;
-        }
-
-        //ログイン成功したらユーザー情報を保存
-        sessionStorage.setItem("user_name", user_name);
-        sessionStorage.setItem("role", data.next);
-
-        //ページ遷移
-        if (data.next && data.redirect) {
-          window.location.href = data.redirect;
-        } else {
-          errorMsg.textContent = "予期しないレスポンスが返されました。";
-        }
-
+        data = JSON.parse(text);
       } catch (err) {
         console.error("❌ JSONパース失敗:", err);
         errorMsg.textContent = "サーバーから正しいレスポンスが返りませんでした。";
+        return;
       }
+  
+      if (data.error) {
+        errorMsg.textContent = data.error;
+        return;
+      }
+  
+      if (data.redirect) {
+        window.location.href = data.redirect;
+        return;
+      }
+  
+      errorMsg.textContent = "予期しないレスポンスが返されました。";
     };
   </script>
 </body>
