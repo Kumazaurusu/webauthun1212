@@ -145,7 +145,7 @@ const io = new SocketServer(httpServer, {
     // 💡 ngrokのホスト名をCORSのoriginに明示的に追加（念のため）
     origin: [
     "*", // 開発用にすべてのオリジンを許可 (既存)
-    "https://nonvitrified-travis-unincensed.ngrok-free.dev" // ngrokホスト名を追加
+    "https://loganiaceous-presufficient-aron.ngrok-free.dev" // ngrokホスト名を追加
     ],
     methods: ["GET", "POST"]
   }// cors

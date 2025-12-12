@@ -1,7 +1,7 @@
 // client.js (ブラウザ/Socket.IO対応)
 
 // 💡 ngrok URLに変更
-const WS_URL = 'https://nonvitrified-travis-unincensed.ngrok-free.dev'; // Socket.IOサーバーのURL
+const WS_URL = 'https://loganiaceous-presufficient-aron.ngrok-free.dev'; // Socket.IOサーバーのURL
 const statusDisplay = document.getElementById('status');
 // 💡 ログインフォーム関連のDOM要素を新しい要素に置き換え
 const authStatusDisplay = document.getElementById('auth-status');
@@ -80,7 +80,7 @@ function connectSocketIO() {
     socket = io(WS_URL);
     socket.on('connect', () => {
         // 💡 ngrok URLに変更
-        statusDisplay.textContent = '🟢 Socket.IO接続済み (https://nonvitrified-travis-unincensed.ngrok-free.dev)';
+        statusDisplay.textContent = '🟢 Socket.IO接続済み ( https://loganiaceous-presufficient-aron.ngrok-free.dev)';
         statusDisplay.style.color = 'green';   
         // 接続成功後、認証済みユーザー情報の取得を開始
         fetchAuthenticatedUser();
